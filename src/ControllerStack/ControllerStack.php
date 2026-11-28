@@ -18,7 +18,7 @@ class ControllerStack
 
 	private static bool $sanityChecked = false;
 
-	private Controller $rootController;
+	private ?Controller $rootController = null;
 	/** @var ControllerStack[] $childControllerStacks  */
 	private array $childControllerStacks = [];
 	
