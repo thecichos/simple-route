@@ -57,10 +57,12 @@ class ControllerStack
 
 		foreach ($lsControllerNames as $controllerName)
 		{
-			
-			if ($this->rootController->hasMethodWithPath("/".$controllerName))
-			{
-				throw new Exception("Root controller has a method with the same name as a child controller");
+
+			if ($this->rootController) {
+				if ($this->rootController->hasMethodWithPath("/".$controllerName))
+				{
+					throw new Exception("Root controller has a method with the same name as a child controller");
+				}
 			}
 		}
 
