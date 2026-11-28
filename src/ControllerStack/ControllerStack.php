@@ -285,6 +285,12 @@ class ControllerStack
 							$incomingPath = array_values(array_filter($incomingPath));
 							$path = array_values(array_filter($path));
 
+							if (substr_count($prefixLessUriAlt, "/") > substr_count($insRoute->path, "/"))
+							{
+								$match = false;
+								break;
+							}
+
 							$argCount = 0;
 
 							foreach($path as $index => $value)
