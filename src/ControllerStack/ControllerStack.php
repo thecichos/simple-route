@@ -282,10 +282,38 @@ class ControllerStack
 							$incomingPath = explode("/", $prefixLessUriAlt);
 							$path = explode("/", $insRoute->path);
 
+							$incomingPath = array_values(array_filter($incomingPath));
+							$path = array_values(array_filter($path));
+
+							$argCount = 0;
+
 							foreach($path as $index => $value)
 							{
 								if (str_starts_with($value, "{")) {
-									$args[] = $incomingPath[$index];
+									switch ($method->getParameters()[$argCount]->getType()->getName())
+									{
+										case "int":
+											if (is_numeric($incomingPath[$index]))
+											{
+												$args[] = $incomingPath[$index];
+												$argCount++;
+											}
+											else
+											{
+												$match = false;
+												break;
+											}
+											break;
+										case "string":
+											$args[] = $incomingPath[$index];
+											$argCount++;
+											break;
+									}
+
+									if ($argCount >= count($method->getParameters()))
+									{
+										break;
+									}
 								} else if ($value !== $incomingPath[$index]) {
 									$match = false;
 									break;
